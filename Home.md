@@ -79,7 +79,7 @@ The following features/functionalities are not under the scope
   * ConsignmentOrderService
 
 There may be 6 VMs for six Microservices, 2 for Postgress i.e 9 VMs are good to start with.The VM configuration is mimimal . e.g 8-Core with 4 GB RAM may be good to start with.
-  * [HLD Diagram](https://github.com/baratamramprasad/fastfoodchain/blob/master/HLD.png)
+  * [HLD Diagram](https://github.com/baratamramprasad/TruckingCompany/blob/master/HLD.jpeg)
 
 
 

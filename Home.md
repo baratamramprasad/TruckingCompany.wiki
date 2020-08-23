@@ -12,6 +12,8 @@ Design a DeliveryTrackingSystem to have be below use cases.
     Tracking ID shall needs to generated randomly with long enough to prevent any guess/fraud.
 ####
     Provide the console or webview to create/edit/cancel/delete shipping request.
+####
+    Notify the vendor about delivery message
 
 
 # Non -Functional requirements
@@ -50,6 +52,7 @@ Design a DeliveryTrackingSystem to have be below use cases.
      * ACID properties are required.
      * CRUD operation is needed.
   I would prefer the Postgress for this purpose.
+     * Note- Enterprise Message Service like Kafka may be needed to handle the communication between the services async.
 
 # Deployment considerations
 * Two Postgress instances to be deployed.One is active and other is standby to have fault-tolerant and high availability.
@@ -65,7 +68,7 @@ The following features/functionalities are not under the scope
 * Rate Limiter is also not considered now.
 
 # High Level Design
-  - This is designed based on Micro service architecture. The following is list of Micro services.Each service will have REST interface and will also communicate among other services using enterprise messaging system (EMS) such as Kafka.
+  - This is designed based on Micro service architecture. The following is list of Micro services.Each service will have REST interface.
   #### Core-Components
   * MobileApp
   * WebView
@@ -74,11 +77,10 @@ The following features/functionalities are not under the scope
   * Gateway API
   * OAUth/RBac Service
   * ConsignmentOrderService
-  * Kafka
 
-There may be 6 VMs for six Microservices, 3 for Kafka and 2 for Postgress i.e 11 VMs are good to start with.The VM configuration is mimimal . e.g 8-Core with 4 GB RAM may be good to start with.
+There may be 6 VMs for six Microservices, 2 for Postgress i.e 9 VMs are good to start with.The VM configuration is mimimal . e.g 8-Core with 4 GB RAM may be good to start with.
   * [HLD Diagram](https://github.com/baratamramprasad/fastfoodchain/blob/master/HLD.png)
-  * [Data Model Diagram](https://github.com/baratamramprasad/fastfoodchain/blob/master/architecture_diagram/ER_Diagram.png)
+
 
 
 
